@@ -33,7 +33,11 @@ most of this was learned the hard way.
 | `SITE_URL` | no | `https://sofar-book.netlify.app`; redirects and the magic-link return address are built from it |
 | `RESEND_API_KEY` | yes | morning emails; unset = none sent, nothing fails |
 | `SOFAR_EMAIL_FROM` | no | e.g. `Sofar <morning@yourdomain.com>` — must be on a domain verified in Resend |
-| `SOFAR_EMAIL_SECRET` | yes | optional; signs unsubscribe links. Falls back to the service role key |
+| `SOFAR_EMAIL_SECRET` | yes | optional; signs unsubscribe links, reader links and the reader cookie. Falls back to the service role key. Changing it signs every reader out |
+| `SOFAR_PUBLISHERS` | no | who may publish chapters, comma-separated; unset = nobody |
+| `STRIPE_SECRET_KEY` | yes | reader membership; with the next two unset, members-only chapters say it isn't open yet |
+| `STRIPE_PRICE_READER` | no | the $5 monthly price id |
+| `STRIPE_WEBHOOK_SECRET` | yes | from the webhook endpoint below |
 
 Secrets must be set with **all scopes** (or at least builds + functions) and
 **all contexts**. On 2026-09-04 the health endpoint showed
@@ -58,6 +62,9 @@ despite the upserts reporting success. Set them in the UI, then redeploy
   anyone still in their first interview, and anyone who left the last three
   unanswered (they are asked again when they come back to Today). By hand:
   `npm run sofar -- daily --user <id> [--dry]`.
+- `notify-readers` — every ten minutes: emails followers about a chapter that
+  went up at least ten minutes ago. A hundred at most per run. Does nothing
+  until `SOFAR_PUBLISHERS` and email are both set.
 
 Nothing under `app/` may import `lib/export/` — see the crash above.
 
@@ -72,6 +79,7 @@ Nothing under `app/` may import `lib/export/` — see the crash above.
 | `npm run accept:m6` | delete leaves zero rows and objects; 60-day audio deletion | – |
 | `npm run test:export` | PDF end to end (`SOFAR_BASE_URL=https://sofar-book.netlify.app` for live) | – |
 | `npm run test:machine` | interview state machine | – |
+| `npm run test:edition` | names are changed, only the approved text is published, members-only text never leaks, follow, membership and credits (Resend and Stripe stubbed) | – |
 | `npm run test:auth` | a real magic link → session → a screen opens; spent and forged links refused | – |
 | `npm run smoke` | every screen and endpoint, signed in and out, against a live deploy | – |
 | `npm run test:meta` | the interview filter refuses meta-talk and keeps real material | – |
@@ -118,6 +126,28 @@ One domain and one Resend account fix both sign-in and the morning email:
 
 Separate From addresses for sign-in and the morning question keep one
 reputation from dragging down the other.
+
+## The public edition
+
+Code: `lib/edition/`, `app/read`, `app/follow`, `app/(app)/publish`. Why it is
+built this way: D6 in `product-decisions.md`. Turning it on, in order:
+
+1. Apply migration `0012_public_edition.sql`. Before the code is deployed.
+2. Email (section above). Without it chapters can be read, but not followed.
+3. Netlify env: `SOFAR_PUBLISHERS` = the writers you chose. They must also be
+   in `SOFAR_ALLOWED_EMAILS` to sign in. Deploy.
+4. Stripe, when there is a fourth chapter to sell: a product with a $5 monthly
+   price; the Customer Portal switched on with cancellation allowed; a webhook
+   to `<site>/api/stripe/webhook` for `invoice.paid`,
+   `customer.subscription.created`, `.updated` and `.deleted`. Put the three
+   values in Netlify and deploy.
+
+To take a writer down at once, from SQL:
+`update editions set status = 'closed' where slug = '…';`
+
+Not built: paying writers. `member_credits` records what each paid month
+earned them, and nothing spends it yet. A refund in Stripe does not remove a
+credit. Deleting a reader who has paid is by hand.
 
 ## Processing sessions
 

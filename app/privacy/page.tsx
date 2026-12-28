@@ -3,6 +3,7 @@
 // statement here. Facts only — every line below is something the app does.
 
 import Link from "next/link";
+import { publishingOpen } from "@/lib/edition/publish";
 import "../landing.css";
 
 // Rendered per request: the prerendered copy of this page came back 502 from
@@ -91,6 +92,28 @@ export default function Privacy() {
                 transcripts or books, and the logs never carry them.
               </p>
             </div>
+            {publishingOpen() && (
+              <>
+                <div className="step">
+                  <h3>If you publish a chapter</h3>
+                  <p>
+                    Only the chapter you choose is copied, only after you have settled every name in it and
+                    approved the exact text. Other people&rsquo;s names are always changed. Later changes to your
+                    book stay private until you publish again. Take a chapter down and the public copy is
+                    deleted. Someone may already have read or saved it.
+                  </p>
+                </div>
+                <div className="step">
+                  <h3>If you follow a writer</h3>
+                  <p>
+                    We keep your email address, who you follow, and whether you are a member. Writers see how
+                    many people follow them, never who. Stop following and, unless you have paid for a
+                    membership, your address is deleted. Stripe handles payment; your card number never
+                    reaches us.
+                  </p>
+                </div>
+              </>
+            )}
             <div className="step">
               <h3>Taking it with you, or ending it</h3>
               <p>

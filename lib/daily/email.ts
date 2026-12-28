@@ -8,15 +8,15 @@ import { emailConfigured, sendEmail, unsubscribeToken, type Email, type SendResu
 import { bookText } from "../typography";
 import { log } from "../log";
 
-const CREAM = "#F4EEE2";
-const INK = "#1C1A17";
+export const CREAM = "#F4EEE2";
+export const INK = "#1C1A17";
 const OXBLOOD = "#7A2E2A";
-const MUTED = "#7A746A";
-const RULE = "#D9D0BF";
-const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+export const MUTED = "#7A746A";
+export const RULE = "#D9D0BF";
+export const SERIF = "Georgia, 'Times New Roman', serif";
+export const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 
-const escape = (s: string) =>
+export const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** The site's public address, for links in mail. Configuration only — there is no request to read it from. */

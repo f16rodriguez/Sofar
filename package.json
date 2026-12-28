@@ -26,7 +26,8 @@
     "test:minutes": "tsx scripts/test-minutes.ts",
     "test:render": "tsx scripts/test-render.ts",
     "test:daily": "tsx scripts/test-daily-rules.ts",
-    "test:email": "tsx scripts/test-email.ts"
+    "test:email": "tsx scripts/test-email.ts",
+    "test:edition": "tsx scripts/test-edition.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.123.0",

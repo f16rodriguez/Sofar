@@ -85,4 +85,7 @@ export const LIMITS = {
   export: { limit: 10, windowSeconds: 3600 },
   account_delete: { limit: 3, windowSeconds: 3600 },
   signin_link: { limit: 5, windowSeconds: 3600 },
+  follow_email: { limit: 5, windowSeconds: 3600 },
+  follow_address: { limit: 20, windowSeconds: 3600 },
+  reader_billing: { limit: 10, windowSeconds: 3600 },
 } as const;

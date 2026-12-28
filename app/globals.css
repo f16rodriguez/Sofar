@@ -456,3 +456,49 @@ button:active { transform: scale(0.985); }
 
 /* The hint belongs to the button above it, not to the page. */
 .form > .button + .hint, .form > .listening + .hint { margin-top: -12px; }
+
+/* --- public pages ----------------------------------------------------------
+   The same book, read by someone else. Buttons here are ink: oxblood is the
+   ribbon, the numeral and the answer button, and a reader answers nothing. */
+.button-ink {
+  align-self: flex-start;
+  font-family: var(--font-chrome);
+  font-size: 16px;
+  font-weight: 500;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 13px 22px;
+  cursor: pointer;
+}
+.button-ink:hover { background: #3d3932; }
+.button-ink:disabled { opacity: 0.6; cursor: default; }
+.reading-by { font-family: var(--font-chrome); font-size: 15px; margin: 0; padding: 0 4px; }
+.reading-by a { color: var(--ink); text-underline-offset: 3px; }
+.reading-note { font-family: var(--font-chrome); font-size: 15px; line-height: 1.5; background: var(--parch); border: 0.5px solid #c9b9b0; padding: 12px 16px; margin: 0; }
+.reading-revised { font-family: var(--font-chrome); font-size: 13px; color: var(--muted); margin: 26px 0 0; }
+.reading-next { display: flex; flex-direction: column; gap: 4px; padding: 18px 4px; border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule); text-decoration: none; color: var(--ink); }
+.reading-next:hover .contents-title { text-decoration: underline; text-underline-offset: 3px; }
+.reading-foot { font-family: var(--font-chrome); font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; padding: 0 4px; }
+.follow, .gate { display: flex; flex-direction: column; gap: 14px; padding: 0 4px; }
+.gate { padding: 28px 4px 8px; border-top: 0.5px solid var(--rule); }
+.follow-form { display: flex; flex-direction: column; gap: 6px; }
+.follow-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.follow-row .input { flex: 1 1 14rem; width: auto; }
+.follow-line { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; font-family: var(--font-chrome); font-size: 15px; }
+.publish-row { display: flex; flex-direction: column; gap: 14px; }
+.publish-row .hint { margin: 4px 0 0; }
+.names { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.names .label { padding: 0; margin-bottom: 6px; }
+.names > .hint { margin: 0 0 8px; }
+.name-row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 4.5rem; gap: 6px 14px; align-items: center; padding: 12px 0; border-top: 0.5px solid var(--rule); }
+.name-label { font-family: var(--font-book); font-size: 18px; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.name-keep { font-family: var(--font-chrome); font-size: 14px; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.name-keep input { accent-color: var(--ink); }
+.name-row .input.wide { grid-column: 2 / -1; }
+.name-row .problem { grid-column: 2 / -1; }
+@media (max-width: 480px) {
+  .name-row { grid-template-columns: minmax(0, 1fr) 4.5rem; }
+  .name-label, .name-row .input.wide, .name-row .problem { grid-column: 1 / -1; }
+}

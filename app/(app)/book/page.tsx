@@ -13,6 +13,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { serviceClient } from "@/lib/supabase";
 import { bookText } from "@/lib/typography";
+import { isPublisher } from "@/lib/edition/publish";
 import RevisionCard from "./RevisionCard";
 
 export const metadata = { title: "Sofar — The Book" };
@@ -162,6 +163,12 @@ export default async function BookPage() {
 
       <p className="book-end">
         <Link href="/manuscript">Details and export</Link>
+        {isPublisher(user.email) && (
+          <>
+            {" · "}
+            <Link href="/publish">Publish a chapter</Link>
+          </>
+        )}
       </p>
     </main>
   );

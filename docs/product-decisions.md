@@ -188,3 +188,48 @@ stops.
   costs chapters only.
 - Reference: a full first-session run on cached extraction is ~$0.40–0.60.
   Budget remaining at time of writing: ~$15.50.
+
+## D6 — People can follow a writer; readers pay a little (founder, 2026-12-28)
+
+Asked for "people's ability to subscribe to other people (and read as things
+are published)", with readers paying "pennies", then "let's build".
+
+This lifts "no tables for the public edition" (CLAUDE.md, SPEC §9) for this
+feature. Circle, a browsable library and the mailbag are still out. It also
+replaces three lines of the concept: "everyone must write" (readers need no
+book), the library inside the $14.99 plan (reading is its own $5), and public
+only after ten chapters or ninety days.
+
+**How it works:**
+
+- One membership, $5 a month, follow anyone. A separate small charge per
+  writer cannot work: 30¢ of a 50¢ payment goes to the card fee.
+- The first three chapters of any writer are free. The rest show their opening
+  paragraph.
+- 70% of what is left after card fees is split evenly between the writers that
+  reader follows. Evenly, not by reading time: paying for time pays for drama,
+  and the cheapest drama is someone else's secret. The 70% is a starting guess.
+- Writers earn credit. Follower counts are private to the writer.
+
+**The rules it is built around:**
+
+- The private book is never what readers see. Publishing copies one chapter,
+  after its writer approved that exact text. A revision accepted later changes
+  nothing in public until it is published again.
+- Other people's names are always changed; there is no "keep" for a person.
+  Every other capitalised name has to be settled by hand. No model decides,
+  and the app never suggests a name (Finding 5).
+- Only the server can write these tables. A writer's own token can read them.
+- Only writers on `SOFAR_PUBLISHERS` can publish.
+
+**Open, before anyone outside the first few writers publishes:**
+
+- The sensitive-category check (concept §4, §12) does not exist. Until it
+  does, the hand-picked list is the only safeguard.
+- Changing names does not make someone unrecognisable to people who know them.
+  A lawyer should see this before strangers pay for it.
+- How credit is spent: against the writer's own subscription first (needs M5),
+  then cash above some amount.
+
+**What would show it is wrong:** a hundred strangers read a first chapter and
+fewer than five join.

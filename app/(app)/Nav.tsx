@@ -17,7 +17,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   // The first interview is reached from Today, so it counts as being there.
   { href: "/today", label: "Today", also: ["/interview", "/onboarding"] },
-  { href: "/book", label: "Book", also: ["/manuscript"] },
+  { href: "/book", label: "Book", also: ["/manuscript", "/publish"] },
   { href: "/settings", label: "Settings", also: [] as string[] },
 ];
 

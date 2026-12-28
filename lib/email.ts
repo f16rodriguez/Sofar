@@ -56,17 +56,24 @@ export async function sendEmail(email: Email, fetcher: typeof fetch = fetch): Pr
 
 function signingKey(): string {
   const key = process.env.SOFAR_EMAIL_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) throw new Error("no key to sign unsubscribe links with");
+  if (!key) throw new Error("no key to sign links with");
   return key;
 }
 
-export function unsubscribeToken(userId: string): string {
-  return crypto.createHmac("sha256", signingKey()).update(`unsubscribe:${userId}`).digest("base64url");
+/** Sign a statement. It must name its purpose first, so a link for one thing is never good for another. */
+export function sign(statement: string): string {
+  return crypto.createHmac("sha256", signingKey()).update(statement).digest("base64url");
 }
 
-export function verifyUnsubscribe(userId: string, token: string): boolean {
-  if (!/^[0-9a-f-]{36}$/i.test(userId) || !token) return false;
-  const expected = Buffer.from(unsubscribeToken(userId));
+export function verifySigned(statement: string, token: string): boolean {
+  if (!token) return false;
+  const expected = Buffer.from(sign(statement));
   const given = Buffer.from(token);
   return expected.length === given.length && crypto.timingSafeEqual(expected, given);
+}
+
+export const unsubscribeToken = (userId: string): string => sign(`unsubscribe:${userId}`);
+
+export function verifyUnsubscribe(userId: string, token: string): boolean {
+  return /^[0-9a-f-]{36}$/i.test(userId) && verifySigned(`unsubscribe:${userId}`, token);
 }

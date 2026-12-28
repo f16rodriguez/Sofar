@@ -109,6 +109,9 @@ export async function enqueueAccountDeletion(db: SupabaseClient, userId: string)
     .from("deletion_jobs")
     .insert({ user_id: userId, kind: "account", run_after: new Date().toISOString() });
   if (error) throw new Error(`deletion enqueue failed: ${error.code ?? error.message}`);
+  // The rows go tonight; anything public comes down now.
+  const { error: ce } = await db.from("editions").update({ status: "closed" }).eq("user_id", userId);
+  if (ce) log.error("account.delete.edition", new Error(ce.code ?? ce.message), { userId });
   log.info("account.delete.requested", { userId });
 }
 
